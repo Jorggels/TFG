@@ -227,7 +227,7 @@ void dormir(void){
 void app_main(void) {
 
     // Configuramos los puertos GPIO y el ADC de los dispositivos.
-    //despertar();
+    despertar();
     pwm();
     gpio_set_direction(TEMP_SENSOR_PIN, GPIO_MODE_INPUT);
     esp_adc_cal_characterize(ADC_UNIT_1, ADC_ATTEN_DB_0, ADC_WIDTH_BIT_DEFAULT, 0, &adc1_chars);
