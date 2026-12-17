@@ -96,25 +96,6 @@ void sensor_humedad(adc1_channel_t canal, int numSensor, int cont) {
 
 
 void medir_humedad(void) {
-    sensor_temperatura(cont);
-    sensor_presion(Presion_1, 1, cont);
-    sensor_humedad(Humedad_1, 1, cont);
-    cont++;
-    sensor_temperatura(cont);
-    sensor_presion(Presion_2, 2, cont);
-    sensor_humedad(Humedad_2, 2, cont);
-    cont = 0;
-
-    // // Leer la sonda industrial FS400-SHT30 secuencialmente antes de transmitir
-    /*printf("Leyendo sonda industrial SHT30...\n");
-    esp_err_t ret = sht30_read_data(&sht30_temp1, &sht30_hum1);
-    
-    if (ret != ESP_OK) {
-        // Si el sensor falla o se desconecta, asignamos valores de error seguros
-        sht30_temp1 = -999.0f;
-        sht30_hum1  = -999.0f;
-        printf("ALERTA: No se pudo leer la sonda SHT30\n");
-    }*/
     // --- SONDA 1 (Canal 0 del multiplexor) ---
     if (tca9548a_select_channel(0) == ESP_OK) {
         vTaskDelay(pdMS_TO_TICKS(100)); // Pequeña pausa de estabilización al conmutar canal
@@ -225,7 +206,7 @@ void pwm(void)
     ESP_ERROR_CHECK(ledc_channel_config(&ledc_channel));
 }
 
-/*void despertar(){
+void despertar(){
     struct timeval now;
     gettimeofday(&now, NULL);                                                                                                   // Hora actual al desperta
     int sleep_time_ms = (now.tv_sec - sleep_enter_time.tv_sec) * 1000 + (now.tv_usec - sleep_enter_time.tv_usec) / 1000;        // Tiempo que ha estado dormido (ms)
@@ -241,7 +222,7 @@ void dormir(void){
     gettimeofday(&sleep_enter_time, NULL);                                                                                      // Guarda la hora de entrada en reposo
     esp_deep_sleep_start();                                                                                                     // Entra en deep sleep hasta que salte el temporizador
 
-}*/
+}
 
 void app_main(void) {
 
@@ -259,10 +240,6 @@ void app_main(void) {
     // 1. Inicializa el bus I2C
     ESP_ERROR_CHECK(i2c_master_init());
     ESP_LOGI("MAIN", "I2C v4.4.1 iniciado correctamente.");
-    
-    // 2. CORRECCIÓN: Añade aquí la creación de la tarea del SHT30
-    //xTaskCreate(sht30_read_task, "sht30_read_task", 3072, NULL, 5, NULL);
-    //esp_err_t sht30_read_data(float *temperature, float *humidity);
 
     ds18b20_init(TEMP_SENSOR_PIN);  // Iniciamos la sonda de temperatura.
     
@@ -279,6 +256,6 @@ void app_main(void) {
     //iniciar_http();  // Iniciamos la conexión HTTP.
     vTaskDelay(1000);
     }
-    //detener_mqtt();
-    //dormir();
+    detener_mqtt();
+    dormir();
 }
