@@ -44,7 +44,7 @@
 #define LEDC_DUTY               (4096) // Set duty to 50%. (2 ** 13) * 50% = 4096
 #define LEDC_FREQUENCY          (4000) // Frequency in Hertz. Set frequency at 4 kHz
 
-static const char *SBC = PROYECTO;
+static const char *TFG = PROYECTO;
 
 static esp_adc_cal_characteristics_t adc1_chars;
 static RTC_DATA_ATTR struct timeval sleep_enter_time;
