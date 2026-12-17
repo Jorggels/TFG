@@ -250,10 +250,9 @@ void app_main(void) {
     while(1){
     printf("\nTRANSMITIR_____________________________________________________________________\n");
     medir_humedad();
-    //mqtt_mandar_datos(tempValor1, tempValor2, humValor1, humValor2, preValor1, preValor2, watValor1, watValor2, sht30_temp1, sht30_hum1, sht30_temp2, sht30_hum2, sht30_temp3, sht30_hum3, sht30_temp4, sht30_hum4, sht30_temp5, sht30_hum5);
     mqtt_mandar_datos(sht30_temp1, sht30_hum1, sht30_temp2, sht30_hum2, sht30_temp3, sht30_hum3, sht30_temp4, sht30_hum4, sht30_temp5, sht30_hum5);
     vTaskDelay(1000);
-    //iniciar_http();  // Iniciamos la conexión HTTP.
+    iniciar_http();  // Iniciamos la conexión HTTP.
     vTaskDelay(1000);
     }
     detener_mqtt();
