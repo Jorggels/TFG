@@ -6,7 +6,7 @@
 
 // Credenciales del WiFi.
 #define WIFI_NAME       "SBC"
-#define WIFI_PASSWORD   "SBCwifi$"
+#define WIFI_PASSWORD   "Contasena_no_comprometida"
 
 // Credenciales de ThingsBoard.
 #define THINGSBOARD_SERVER  "mqtt://thingsboard.cloud"
